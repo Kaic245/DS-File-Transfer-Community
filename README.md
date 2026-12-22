@@ -6,6 +6,16 @@ Transfer files from a phone or computer to a Nintendo DS Lite flashcart microSD 
 
 This is an early public test release. The previous transfer engine was tested on a DS Lite with an R4 SDHC 2024. The new graphical dashboard and verified replacement workflow passed automated build and host tests and still need physical hardware validation. Other flashcarts and consoles are unverified.
 
+## Screenshots
+
+### Nintendo DS Lite
+
+![DS Lite showing the transfer dashboard and QR code](docs/images/ds-lite.jpg)
+
+### Mobile web interface
+
+![Mobile browser showing the destination and file picker](docs/images/mobile-web.jpg)
+
 ## Install and connect
 
 1. Download ds-file-transfer.nds from the [releases page](https://github.com/Kaic245/DS-File-Transfer-Community/releases).
