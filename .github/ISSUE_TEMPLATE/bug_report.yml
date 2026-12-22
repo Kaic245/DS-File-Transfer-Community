@@ -1,0 +1,40 @@
+name: Bug report
+description: Report a problem with DS File Transfer
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Remove personal details and passwords from logs. Report vulnerabilities privately using the Security tab."
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe what happened and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: v0.1.0-beta.1
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Hardware and network
+      description: DS model, flashcart, microSD format, phone/browser and hotspot type. Exclude passwords.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or sanitized report
+      description: Optional. Remove personal details before sharing.

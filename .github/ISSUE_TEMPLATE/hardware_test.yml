@@ -1,0 +1,35 @@
+name: Hardware test report
+description: Share compatibility and transfer results
+title: "[Hardware] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: v0.1.0-beta.1
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware and browser
+      description: DS model, flashcart, microSD format, phone/browser and hotspot type. Exclude passwords.
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Works
+        - Partially works
+        - Does not work
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Test details
+      description: Include file sizes, approximate speed, verification result and visual issues. Avoid private file names.
+    validations:
+      required: true
