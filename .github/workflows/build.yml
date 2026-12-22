@@ -1,0 +1,43 @@
+name: Build DS File Transfer
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check embedded assets
+        run: python3 tools/embed_web.py --check
+      - name: Check JavaScript
+        run: node --check web/app.js
+      - name: Scan for common secrets
+        run: python3 tools/check_public.py
+      - name: Test filesystem and routes
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Iinclude tests/storage_test.cpp source/storage/files.cpp source/storage/upload.cpp source/server/routes.cpp -o /tmp/dsft-tests
+          mkdir /tmp/dsft-test
+          cd /tmp/dsft-test
+          /tmp/dsft-tests
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm@sha256:116afba8df8453961de2936ffab20dd441edf4d682856c1ec8b0e53d7ed0bbf5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build NDS
+        run: make
+      - name: Publish NDS artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ds-file-transfer-nds
+          path: ds-file-transfer.nds
+          if-no-files-found: error

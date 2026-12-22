@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2b">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<title>DS File Transfer</title>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><span class="mark" aria-hidden="true">DS</span><div><strong>File Transfer</strong><small data-i="local">Local workspace</small></div></div>
+  <button id="language" class="outline" type="button">Português</button>
+</header>
+<main>
+  <section class="intro"><span class="eyebrow" data-i="eyebrow">NINTENDO DS · LOCAL TRANSFER</span>
+    <h1 data-i="title">Send files to your DS</h1>
+    <p data-i="intro">Choose files, select a folder, and transfer them over your local network.</p>
+    <div class="connection"><span class="dot"></span><span id="connection" data-i="connecting">Connecting…</span></div>
+  </section>
+  <div class="grid">
+    <section class="card">
+      <div class="cardhead"><div><span class="step">01</span><h2 data-i="destination">Destination</h2></div><span id="space" class="muted"></span></div>
+      <nav id="crumbs" aria-label="Folders"></nav>
+      <div id="folders" class="folders"></div>
+      <div class="actions"><button id="newFolder" class="outline" data-i="newFolder">New folder</button><button id="refresh" class="outline" data-i="refresh">Refresh</button></div>
+    </section>
+    <section class="card">
+      <div class="cardhead"><div><span class="step">02</span><h2 data-i="files">Files to send</h2></div></div>
+      <label class="picker"><span class="plus">＋</span><strong data-i="choose">Choose files</strong><small data-i="any">Any file type · multiple selection</small>
+        <input id="input" type="file" multiple>
+      </label>
+      <div id="queue" class="queue"></div>
+      <div class="progress"><div id="bar"></div></div>
+      <p id="progressText" class="muted" aria-live="polite"></p>
+      <div class="actions"><button id="start" class="primary" data-i="start">Start transfer</button><button id="cancel" class="outline" data-i="cancel" disabled>Cancel</button></div>
+    </section>
+  </div>
+  <section class="card history"><div class="cardhead"><div><span class="step">03</span><h2 data-i="history">Recent activity</h2></div></div>
+    <div id="history"></div>
+  </section>
+  <details class="card"><summary data-i="diagnostics">Diagnostics</summary>
+    <p data-i="diagHelp">Copy a report to share connection and transfer results.</p>
+    <button id="runDiag" class="outline" data-i="runDiag">Run diagnostics</button>
+    <pre id="diagOutput" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+    <button id="report" class="outline" data-i="copy">Copy report</button>
+    <textarea id="reportText" hidden readonly></textarea>
+  </details>
+  <p class="foot" data-i="safety">Use a trusted local network. Files are verified before being committed.</p>
+</main>
+<dialog id="dialog"><form method="dialog"><h2 id="dialogTitle"></h2><p id="dialogMessage"></p>
+<input id="dialogInput" hidden maxlength="100"><div id="dialogActions" class="actions"></div></form></dialog>
+<script src="/app.js"></script>
+</body></html>

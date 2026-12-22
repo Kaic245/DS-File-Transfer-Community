@@ -1,0 +1,38 @@
+# Arquivos gerados pelo compilador C/C++
+*.o
+*.a
+*.so
+*.d
+*.elf
+*.map
+
+# Artefatos Nintendo DS
+*.nds
+*.ds.gba
+*.srl
+
+# Diretórios de build e ferramentas
+/build/
+/dist/
+/out/
+/node_modules/
+
+# Arquivos temporários e de editor
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Credentials and personal data
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.sav
+*.log
