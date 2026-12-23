@@ -8,6 +8,14 @@
 #include <unistd.h>
 
 namespace files {
+static Device activeDevice = Device::Flashcart;
+const char* root() { return activeDevice == Device::DsiSd ? "sd:/" : "fat:/"; }
+// Select only during startup, before any file handles are opened.
+bool selectDevice(Device device) {
+    if (device != Device::Flashcart && device != Device::DsiSd) return false;
+    activeDevice = device;
+    return true;
+}
 bool validName(const char* s) {
     if (!s || !*s || strlen(s)>NameMax || !strcmp(s,".") || !strcmp(s,"..")) return false;
     size_t n=strlen(s);
@@ -33,12 +41,12 @@ bool validPath(const char* s) {
 }
 bool fullPath(char* out,size_t size,const char* path,const char* name) {
     if (!validPath(path) || (name && !validName(name))) return false;
-    int n=snprintf(out,size,"fat:/%s%s%s",path,*path && name?"/":"",name?name:"");
+    int n=snprintf(out,size,"%s%s%s%s",root(),path,*path && name?"/":"",name?name:"");
     return n>=0 && (size_t)n<size;
 }
 bool space(uint64_t& freeBytes,uint64_t& totalBytes) {
     struct statvfs v;
-    if (statvfs("fat:/",&v)) return false;
+    if (statvfs(root(),&v)) return false;
     uint64_t unit=v.f_frsize?v.f_frsize:v.f_bsize;
     freeBytes=(uint64_t)v.f_bavail*unit; totalBytes=(uint64_t)v.f_blocks*unit;
     return true;

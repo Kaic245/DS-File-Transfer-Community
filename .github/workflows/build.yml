@@ -25,6 +25,9 @@ jobs:
           mkdir /tmp/dsft-test
           cd /tmp/dsft-test
           /tmp/dsft-tests
+          mkdir /tmp/dsft-test-dsi
+          cd /tmp/dsft-test-dsi
+          /tmp/dsft-tests sd
   build:
     runs-on: ubuntu-latest
     container:

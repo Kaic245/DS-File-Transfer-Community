@@ -4,6 +4,9 @@
 namespace files {
 constexpr size_t PathMax = 220;
 constexpr size_t NameMax = 100;
+enum class Device { Flashcart, DsiSd };
+const char* root();
+bool selectDevice(Device device);
 bool validName(const char* name);
 bool validPath(const char* path);
 bool fullPath(char* out, size_t size, const char* path, const char* name);
