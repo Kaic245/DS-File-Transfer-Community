@@ -1,5 +1,7 @@
 #include "storage/storage_test.h"
 #include <fat.h>
+#include <nds.h>
+#include "storage/files.h"
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -17,22 +19,32 @@ const char* testPath() { return ownedPath; }
 
 bool initialize()
 {
+    files::selectDevice(files::Device::Flashcart);
     if (!fatInitDefault()) {
-        errorMessage = "Falha ao iniciar FAT/DLDI";
+        errorMessage = "FAT mount failed";
         return false;
     }
-    DIR* root = opendir("fat:/");
+    // Prefer the console SD only in DSi mode and only if it is mounted.
+    // Never redirect a working DS Lite flashcart to another device.
+    if (isDSiMode()) {
+        DIR* sd = opendir("sd:/");
+        if (sd) {
+            closedir(sd);
+            files::selectDevice(files::Device::DsiSd);
+            return true;
+        }
+    }
+    DIR* root = opendir(files::root());
     if (!root) {
-        errorMessage = "Falha ao abrir a raiz";
+        errorMessage = "Storage root unavailable";
         return false;
     }
     closedir(root);
     return true;
 }
-
 int listRoot(int page, char names[][27], bool directories[], int capacity)
 {
-    DIR* root = opendir("fat:/");
+    DIR* root = opendir(files::root());
     if (!root) {
         errorMessage = "Falha ao listar a raiz";
         return -1;
@@ -60,7 +72,7 @@ bool testWrite()
     int fd = -1;
     char candidate[32];
     for (int i = 0; i < 10000; ++i) {
-        snprintf(candidate, sizeof(candidate), "fat:/dsft%04d.tmp", i);
+        snprintf(candidate, sizeof(candidate), "%sdsft%04d.tmp", files::root(), i);
         fd = open(candidate, O_WRONLY | O_CREAT | O_EXCL, 0666);
         if (fd >= 0) break;
         if (errno != EEXIST) {

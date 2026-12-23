@@ -32,9 +32,9 @@ int main()
 {
     ui::init();
     if (!storage::initialize()) {
-        const char* lines[]={"Check R4 and microSD"};
+        const char* lines[]={storage::lastError(),"Check SD or flashcart"};
         ui::top("","STORAGE ERROR","",0,0,false,false);
-        ui::menu("Storage unavailable",lines,1,0,"Restart the console");
+        ui::menu("Storage unavailable",lines,2,0,"Restart the console");
         while (pmMainLoop()) swiWaitForVBlank();
         return 1;
     }
